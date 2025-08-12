@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - شركة الجواد</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+        
+        .admin-header {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .admin-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .admin-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .section-content {
+            padding: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .order-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-info h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+        
+        .order-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-new {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-processing {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-completed {
+            background: #e8f5e8;
+            color: #388e3c;
+        }
+        
+        .message-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+        
+        .message-item:last-child {
+            border-bottom: none;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .message-subject {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .message-preview {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .action-btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> لوحة إدارة شركة الجواد</h1>
+            <p>إدارة الطلبات والمنتجات والرسائل</p>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-number" id="totalOrders">0</div>
+                <div class="stat-label">إجمالي الطلبات</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-number" id="pendingOrders">0</div>
+                <div class="stat-label">طلبات معلقة</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-number" id="totalRevenue">$0</div>
+                <div class="stat-label">إجمالي المبيعات</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="stat-number" id="totalMessages">0</div>
+                <div class="stat-label">الرسائل الجديدة</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-number" id="totalReviews">0</div>
+                <div class="stat-label">التقييمات</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-number" id="averageRating">0</div>
+                <div class="stat-label">متوسط التقييم</div>
+            </div>
+        </div>
+        
+        <div class="admin-sections">
+            <div class="admin-section">
+                <div class="section-header">
+                    <i class="fas fa-list-alt"></i> الطلبات الأخيرة
+                </div>
+                <div class="section-content" id="recentOrders">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <div class="section-header">
+                    <i class="fas fa-comments"></i> الرسائل الجديدة
+                </div>
+                <div class="section-content" id="recentMessages">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <a href="admin-products.html" class="action-btn">
+                <i class="fas fa-edit"></i>
+                تعديل المنتجات
+            </a>
+            <a href="products.html" class="action-btn">
+                <i class="fas fa-box"></i>
+                عرض المنتجات
+            </a>
+            <a href="upload.html" class="action-btn">
+                <i class="fas fa-upload"></i>
+                رفع الصور
+            </a>
+            <button class="action-btn" onclick="exportOrders()">
+                <i class="fas fa-download"></i>
+                تصدير الطلبات
+            </button>
+            <button class="action-btn" onclick="clearData()">
+                <i class="fas fa-trash"></i>
+                مسح البيانات
+            </button>
+            <a href="index.html" class="action-btn">
+                <i class="fas fa-home"></i>
+                العودة للموقع
+            </a>
+            <button class="action-btn" onclick="generateReport()">
+                <i class="fas fa-chart-bar"></i>
+                تقرير المبيعات
+            </button>
+            <button class="action-btn" onclick="backupData()">
+                <i class="fas fa-download"></i>
+                نسخ احتياطي
+            </button>
+            <button class="action-btn" onclick="resetProducts()">
+                <i class="fas fa-undo"></i>
+                إعادة تعيين المنتجات
+            </button>
+        </div>
+    </div>
+
+    <!-- Data Sync Script -->
+    <script src="js/data-sync.js"></script>
+
+    <script>
+        // Simple password protection
+        document.addEventListener('DOMContentLoaded', function() {
+            const password = localStorage.getItem('admin-password');
+            if (password !== 'jawad2024') {
+                const userPassword = prompt('أدخل كلمة مرور الإدارة:');
+                if (userPassword === 'jawad2024') {
+                    localStorage.setItem('admin-password', userPassword);
+                } else {
+                    alert('كلمة مرور خاطئة');
+                    window.location.href = 'index.html';
+                    return;
+                }
+            }
+
+            loadAdminData();
+            setInterval(loadAdminData, 30000); // Refresh every 30 seconds
+        });
+
+        function loadAdminData() {
+            loadOrders();
+            loadMessages();
+            updateStats();
+        }
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('al-jawad-orders') || '[]');
+            const recentOrdersContainer = document.getElementById('recentOrders');
+            
+            if (orders.length === 0) {
+                recentOrdersContainer.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 2rem;">لا توجد طلبات حتى الآن</p>';
+                return;
+            }
+            
+            const recentOrders = orders.slice(-10).reverse();
+            recentOrdersContainer.innerHTML = recentOrders.map(order => `
+                <div class="order-item">
+                    <div class="order-info">
+                        <h4>${order.customer.name}</h4>
+                        <p>${order.customer.phone} • ${new Date(order.date).toLocaleDateString('ar-SA')}</p>
+                        <p>المجموع: $${order.total} • ${this.getPaymentMethodText(order.payment)}</p>
+                    </div>
+                    <div class="order-status status-${order.status || 'new'}">
+                        ${getStatusText(order.status || 'new')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('al-jawad-messages') || '[]');
+            const recentMessagesContainer = document.getElementById('recentMessages');
+            
+            if (messages.length === 0) {
+                recentMessagesContainer.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 2rem;">لا توجد رسائل حتى الآن</p>';
+                return;
+            }
+            
+            const recentMessages = messages.slice(-10).reverse();
+            recentMessagesContainer.innerHTML = recentMessages.map(message => `
+                <div class="message-item">
+                    <div class="message-header">
+                        <span class="message-name">${message.name}</span>
+                        <span class="message-time">${new Date(message.date).toLocaleDateString('ar-SA')}</span>
+                    </div>
+                    <div class="message-subject">${message.subject}</div>
+                    <div class="message-preview">${message.message.substring(0, 100)}...</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const orders = JSON.parse(localStorage.getItem('al-jawad-orders') || '[]');
+            const messages = JSON.parse(localStorage.getItem('al-jawad-messages') || '[]');
+            const reviews = JSON.parse(localStorage.getItem('al-jawad-reviews') || '{}');
+
+            // Calculate review stats
+            const allReviews = Object.values(reviews).flat();
+            const averageRating = allReviews.length > 0
+                ? (allReviews.reduce((sum, review) => sum + review.rating, 0) / allReviews.length).toFixed(1)
+                : '0';
+
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('pendingOrders').textContent = orders.filter(o => o.status !== 'completed').length;
+            document.getElementById('totalRevenue').textContent = '$' + orders.reduce((sum, order) => sum + order.total, 0);
+            document.getElementById('totalMessages').textContent = messages.length;
+            document.getElementById('totalReviews').textContent = allReviews.length;
+            document.getElementById('averageRating').textContent = averageRating;
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'new': 'جديد',
+                'processing': 'قيد المعالجة',
+                'completed': 'مكتمل'
+            };
+            return statusMap[status] || 'جديد';
+        }
+
+        function getPaymentMethodText(method) {
+            // All orders are cash on delivery now
+            return 'دفع عند الاستلام';
+        }
+
+        function exportOrders() {
+            const orders = JSON.parse(localStorage.getItem('al-jawad-orders') || '[]');
+            if (orders.length === 0) {
+                alert('لا توجد طلبات للتصدير');
+                return;
+            }
+            
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "التاريخ,الاسم,الهاتف,البريد,العنوان,المجموع,طريقة الدفع,الملاحظات\n"
+                + orders.map(order => 
+                    `"${new Date(order.date).toLocaleDateString('ar-SA')}","${order.customer.name}","${order.customer.phone}","${order.customer.email || ''}","${order.customer.address}","$${order.total}","${order.payment}","${order.notes || ''}"`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `orders_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearData() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                localStorage.removeItem('al-jawad-orders');
+                localStorage.removeItem('al-jawad-messages');
+                localStorage.removeItem('al-jawad-cart');
+                alert('تم مسح جميع البيانات');
+                loadAdminData();
+            }
+        }
+
+        function generateReport() {
+            const orders = JSON.parse(localStorage.getItem('al-jawad-orders') || '[]');
+            if (orders.length === 0) {
+                alert('لا توجد بيانات كافية لإنشاء التقرير');
+                return;
+            }
+            
+            const report = {
+                totalOrders: orders.length,
+                totalRevenue: orders.reduce((sum, order) => sum + order.total, 0),
+                averageOrderValue: orders.reduce((sum, order) => sum + order.total, 0) / orders.length,
+                topProducts: getTopProducts(orders),
+                ordersByDate: getOrdersByDate(orders)
+            };
+            
+            alert(`تقرير المبيعات:
+إجمالي الطلبات: ${report.totalOrders}
+إجمالي المبيعات: $${report.totalRevenue}
+متوسط قيمة الطلب: $${report.averageOrderValue.toFixed(2)}`);
+        }
+
+        function getTopProducts(orders) {
+            const productCount = {};
+            orders.forEach(order => {
+                order.items.forEach(item => {
+                    productCount[item.name] = (productCount[item.name] || 0) + item.quantity;
+                });
+            });
+            return Object.entries(productCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        }
+
+        function getOrdersByDate(orders) {
+            const dateCount = {};
+            orders.forEach(order => {
+                const date = new Date(order.date).toDateString();
+                dateCount[date] = (dateCount[date] || 0) + 1;
+            });
+            return dateCount;
+        }
+    </script>
+</body>
+</html>

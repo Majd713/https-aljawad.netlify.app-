@@ -1,0 +1,23 @@
+{
+  "name": "al-jawad-website",
+  "version": "1.0.0",
+  "description": "موقع شركة الجواد لبيع المكسرات والبذور والشيبس",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "serve dist"
+  },
+  "keywords": ["مكسرات", "بذور", "شيبس", "الجواد", "تجارة إلكترونية"],
+  "author": "Al-Jawad Company",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "swiper": "^11.0.5"
+  }
+}

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الجواد - أجود أنواع المكسرات والبذور والشيبس</title>
+    <meta name="description" content="شركة الجواد المتخصصة في بيع أجود أنواع المكسرات والبذور والشيبس بأفضل الأسعار بالدولار وأعلى جودة">
+    <meta name="keywords" content="مكسرات, بذور, شيبس, الجواد, لوز, جوز, فستق, كاجو">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#D4A574">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <img src="images/logo.png" alt="شعار شركة الجواد" class="logo">
+                    <h1 class="brand-name">الجواد</h1>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="#about" class="nav-link">من نحن</a></li>
+                    <li><a href="#offers" class="nav-link">العروض</a></li>
+                    <li><a href="#contact" class="nav-link">تواصل معنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="container">
+                            <div class="hero-text" data-aos="fade-up">
+                                <h2>أجود أنواع المكسرات</h2>
+                                <p>نقدم لكم أفضل وأجود أنواع المكسرات والبذور الطازجة بأسعار منافسة</p>
+                                <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="images/hero-nuts.jpg" alt="مكسرات متنوعة">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="container">
+                            <div class="hero-text" data-aos="fade-up">
+                                <h2>بذور طبيعية ومفيدة</h2>
+                                <p>مجموعة متنوعة من البذور الصحية والمفيدة لجسمك</p>
+                                <a href="#products" class="btn btn-primary">اكتشف المزيد</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="images/hero-seeds.jpg" alt="بذور متنوعة">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="container">
+                            <div class="hero-text" data-aos="fade-up">
+                                <h2>شيبس لذيذ ومقرمش</h2>
+                                <p>أنواع مختلفة من الشيبس اللذيذ لجميع أفراد العائلة</p>
+                                <a href="#products" class="btn btn-primary">طلب الآن</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="images/hero-chips.jpg" alt="شيبس متنوع">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>توصيل سريع</h3>
+                    <p>نوصل طلبك في أسرع وقت ممكن</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>جودة عالية</h3>
+                    <p>منتجات مختارة بعناية وجودة مضمونة</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>أسعار منافسة</h3>
+                    <p>أفضل الأسعار في السوق</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>خدمة عملاء ممتازة</h3>
+                    <p>فريق دعم متاح على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>منتجاتنا</h2>
+                <p>اكتشف مجموعتنا المتنوعة من المكسرات والبذور والشيبس</p>
+            </div>
+            
+            <div class="product-categories" data-aos="fade-up" data-aos-delay="100">
+                <button class="category-btn active" data-category="all">جميع المنتجات</button>
+                <button class="category-btn" data-category="nuts">مكسرات</button>
+                <button class="category-btn" data-category="seeds">بذور</button>
+                <button class="category-btn" data-category="chips">شيبس</button>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+            
+            <div class="text-center" data-aos="fade-up">
+                <a href="products.html" class="btn btn-outline">عرض جميع المنتجات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <h2>عن شركة الجواد</h2>
+                    <p>شركة الجواد هي شركة رائدة في مجال بيع المكسرات والبذور والشيبس، تأسست بهدف تقديم أجود المنتجات الطبيعية والصحية لعملائنا الكرام.</p>
+                    <p>نحن نؤمن بأن الجودة هي أساس النجاح، لذلك نحرص على انتقاء أفضل المنتجات من مصادر موثوقة ونقدمها لكم بأسعار منافسة.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>سنوات من الخبرة</p>
+                        </div>
+                        <div class="stat">
+                            <h3>1000+</h3>
+                            <p>عميل راضٍ</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>نوع من المنتجات</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn btn-primary">تواصل معنا</a>
+                </div>
+                
+                <div class="about-image" data-aos="fade-left">
+                    <img src="images/about-us.jpg" alt="عن شركة الجواد">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="offers">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>العروض الخاصة</h2>
+                <p>لا تفوت عروضنا المميزة والخصومات الحصرية</p>
+            </div>
+            
+            <div class="offers-grid">
+                <div class="offer-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="offer-badge">خصم 25%</div>
+                    <img src="images/offer-1.jpg" alt="عرض خاص على المكسرات">
+                    <div class="offer-content">
+                        <h3>عرض خاص على المكسرات المشكلة</h3>
+                        <p>احصل على خصم 25% على جميع أنواع المكسرات المشكلة</p>
+                        <div class="offer-price">
+                            <span class="old-price">$27</span>
+                            <span class="new-price">$20</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="contactForOffer('عرض المكسرات المشكلة - خصم 25%')">اطلب الآن</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="offer-badge">خصم 30%</div>
+                    <img src="images/offer-2.jpg" alt="عرض خاص على البذور">
+                    <div class="offer-content">
+                        <h3>عرض البذور الصحية</h3>
+                        <p>مجموعة متنوعة من البذور الصحية بخصم مميز</p>
+                        <div class="offer-price">
+                            <span class="old-price">$21</span>
+                            <span class="new-price">$15</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="contactForOffer('عرض البذور الصحية - خصم 30%')">اطلب الآن</button>
+                    </div>
+                </div>
+
+                <div class="offer-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="offer-badge">اشتري 2 واحصل على 1 مجاناً</div>
+                    <img src="images/offer-3.jpg" alt="عرض خاص على الشيبس">
+                    <div class="offer-content">
+                        <h3>عرض الشيبس العائلي</h3>
+                        <p>اشتري عبوتين من الشيبس واحصل على الثالثة مجاناً</p>
+                        <div class="offer-price">
+                            <span class="new-price">عرض مميز</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="contactForOffer('عرض الشيبس العائلي - اشتري 2 واحصل على 1 مجاناً')">اطلب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>تواصل معنا</h2>
+                <p>نحن هنا لخدمتكم، تواصلوا معنا في أي وقت</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>العنوان</h3>
+                            <p>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>الهاتف</h3>
+                            <p>+966 50 123 4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>البريد الإلكتروني</h3>
+                            <p>info@al-jawad.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>ساعات العمل</h3>
+                            <p>السبت - الخميس: 9:00 ص - 10:00 م</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="الاسم الكامل" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="رقم الهاتف">
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="subject" name="subject" required>
+                                <option value="">اختر الموضوع</option>
+                                <option value="general">استفسار عام</option>
+                                <option value="order">طلب خاص</option>
+                                <option value="complaint">شكوى</option>
+                                <option value="suggestion">اقتراح</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="رسالتك" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="images/logo.png" alt="شعار شركة الجواد" class="footer-logo">
+                        <h3>الجواد</h3>
+                    </div>
+                    <p>شركة الجواد المتخصصة في بيع أجود أنواع المكسرات والبذور والشيبس</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="payment-info.html">طرق الدفع</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#offers">العروض</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>المنتجات</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">مكسرات</a></li>
+                        <li><a href="#">بذور</a></li>
+                        <li><a href="#">شيبس</a></li>
+                        <li><a href="#">عروض خاصة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                        <p><i class="fas fa-phone"></i> +966 50 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@al-jawad.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 شركة الجواد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سلة التسوق</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="cart-total">
+                    <h4>المجموع: $<span id="cart-total">0</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="clear-cart">إفراغ السلة</button>
+                <button class="btn btn-primary" id="checkout">إتمام الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/data-sync.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع الصور - شركة الجواد</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #D4A574, #8B4513);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2C1810;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #D4A574;
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #8B4513;
+            background: #FAF7F2;
+        }
+
+        .upload-area.dragover {
+            border-color: #8B4513;
+            background: #F4E4BC;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #D4A574;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #6B4E3D;
+            margin-bottom: 1rem;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #8B4513;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #D4A574, #8B4513);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .preview-area {
+            margin-top: 2rem;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .preview-item .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-info {
+            padding: 1rem;
+            background: #FAF7F2;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #2C1810;
+            margin-bottom: 0.5rem;
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-size: 0.8rem;
+            color: #6B4E3D;
+        }
+
+        .instructions {
+            background: #F4E4BC;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .instructions h3 {
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #6B4E3D;
+        }
+
+        .instructions li:before {
+            content: "✓ ";
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8B4513;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #D4A574;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            
+            .upload-area {
+                padding: 2rem 1rem;
+            }
+            
+            .upload-icon {
+                font-size: 3rem;
+            }
+            
+            .preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-right"></i> العودة للموقع
+        </a>
+        
+        <h1><i class="fas fa-upload"></i> رفع صور المنتجات</h1>
+        
+        <div class="instructions">
+            <h3>تعليمات رفع الصور:</h3>
+            <ul>
+                <li>اختر صور عالية الجودة للمنتجات</li>
+                <li>الحجم المفضل: 400x400 بكسل</li>
+                <li>التنسيقات المدعومة: JPG, PNG, WebP</li>
+                <li>حجم الملف: أقل من 5 ميجابايت</li>
+                <li>استخدم أسماء واضحة للملفات (مثل: almonds.jpg)</li>
+            </ul>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <div class="upload-text">
+                اسحب الصور هنا أو انقر للاختيار
+            </div>
+            <div class="upload-hint">
+                يمكنك اختيار عدة صور في نفس الوقت
+            </div>
+            <input type="file" id="fileInput" multiple accept="image/*">
+        </div>
+
+        <div class="text-center">
+            <button class="btn" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-folder-open"></i> اختيار الصور
+            </button>
+            <button class="btn" id="downloadBtn" style="display: none;">
+                <i class="fas fa-download"></i> تحميل الصور
+            </button>
+            <button class="btn" onclick="clearAll()">
+                <i class="fas fa-trash"></i> مسح الكل
+            </button>
+        </div>
+
+        <div class="preview-area" id="previewArea" style="display: none;">
+            <h3>الصور المختارة:</h3>
+            <div class="preview-grid" id="previewGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewArea = document.getElementById('previewArea');
+        const previewGrid = document.getElementById('previewGrid');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        let selectedFiles = [];
+
+        // Upload area click
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files);
+        });
+
+        function handleFiles(files) {
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    selectedFiles.push(file);
+                    createPreview(file);
+                }
+            });
+            
+            if (selectedFiles.length > 0) {
+                previewArea.style.display = 'block';
+                downloadBtn.style.display = 'inline-block';
+            }
+        }
+
+        function createPreview(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${e.target.result}" alt="${file.name}">
+                    <button class="remove-btn" onclick="removeFile('${file.name}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="file-info">
+                        <div class="file-name">${file.name}</div>
+                        <div class="file-size">${formatFileSize(file.size)}</div>
+                    </div>
+                `;
+                previewGrid.appendChild(previewItem);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeFile(fileName) {
+            selectedFiles = selectedFiles.filter(file => file.name !== fileName);
+            updatePreview();
+        }
+
+        function updatePreview() {
+            previewGrid.innerHTML = '';
+            selectedFiles.forEach(file => createPreview(file));
+            
+            if (selectedFiles.length === 0) {
+                previewArea.style.display = 'none';
+                downloadBtn.style.display = 'none';
+            }
+        }
+
+        function clearAll() {
+            selectedFiles = [];
+            previewGrid.innerHTML = '';
+            previewArea.style.display = 'none';
+            downloadBtn.style.display = 'none';
+            fileInput.value = '';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Download functionality (creates zip file)
+        downloadBtn.addEventListener('click', () => {
+            if (selectedFiles.length === 0) return;
+            
+            // Create download links for each file
+            selectedFiles.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = file.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            alert(`تم تحميل ${selectedFiles.length} صورة. ضعها في مجلد: images/products/`);
+        });
+    </script>
+</body>
+</html>
